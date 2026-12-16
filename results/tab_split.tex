@@ -1,0 +1,35 @@
+\begin{table}[tbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\caption{The three crypto-linked stocks (COIN, MSTR, CRCL), whose main driver trades through the weekend, against the tokens without one. Variance ratios of 15-minute returns at three hours, medians over token-weekends; capture rows are re-based at Friday 20:00 for the seven single stocks without a weekend driver and the three with one; Bybit rows cover the five ordinary and two crypto-linked stocks Bybit lists; oracle rows are the change against Friday's close in bp, in mean absolute error from the close and in root mean squared error re-based at Friday 20:00, with bootstrap intervals over weekends; the haircut is the one at which a lender's expected loss per dollar lent falls below a basis point.}
+\label{tab:split}
+\begin{tabular}{lrr}
+\toprule
+ & No weekend driver & COIN, MSTR, CRCL \\
+\midrule
+\multicolumn{3}{l}{\emph{Dark-window variance ratio, three hours}} \\
+Bybit xStocks & 0.45 (129) & 0.62 (59) \\
+Kraken xStocks & 0.37 (103) & 0.70 (27) \\
+MEXC Ondo & 0.34 (270) & 0.52 (90) \\
+Issuer quote & 0.59 (71) & 0.87 (19) \\
+Hyperliquid perp & 0.92 (35) & 0.96 (15) \\
+\multicolumn{3}{l}{\emph{Half of Bybit's move, MAE change, bp}} \\
+Sat 12 & -2 [-7, 3] & -15 [-33, 3] \\
+Sun 22 & -11 [-21, 0] & -32 [-65, -1] \\
+\multicolumn{3}{l}{\emph{Bybit fitted, re-based, RMSE change, bp}} \\
+Sat 12 & -1 [-4, 3] & 4 [-16, 29] \\
+Sun 12 & -6 [-11, -1] & 0 [-17, 18] \\
+Sun 17 & -7 [-11, -2] & -1 [-17, 18] \\
+Sun 19 & -14 [-23, -5] & -6 [-38, 30] \\
+\multicolumn{3}{l}{\emph{Re-based capture, venues' median move}} \\
+Sat 12 & 0.01 [-0.04, 0.09] & 0.10 [-0.14, 0.25] \\
+Sun 17 & 0.12 [0.00, 0.21] & -0.03 [-0.26, 0.13] \\
+Sun 20 & 0.25 [0.14, 0.31] & 0.07 [-0.17, 0.33] \\
+\multicolumn{3}{l}{\emph{Friday's close as the mark}} \\
+Absolute gap beyond 2\%, \% & 10 & 54 \\
+Haircut, loss under 1 bp, \% & 2.3 & 6.1 \\
+Token-weekends & 270 & 90 \\
+\bottomrule
+\end{tabular}
+\end{table}

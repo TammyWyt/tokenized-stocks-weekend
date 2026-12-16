@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{The same evaluation with moves measured from Friday 20:00. Differences from the 20:00 price in bp; $^*$ 95\% interval excludes zero.}
+\label{tab:oracleb}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Reference & Sat 12 & Sun 12 & Sun 17 & Sun 19 & Sun 22 & Mon 8 \\
+\midrule
+Friday 20:00 price, error & 134 & 131 & 116 & 130 & 117 & 129 \\
+Token-weekends / weekends & 73 / 28 & 72 / 28 & 67 / 27 & 65 / 27 & 94 / 28 & 101 / 30 \\
+\multicolumn{7}{l}{\emph{Difference from the Friday 20:00 price}} \\
+Friday 16:00 close & +9$^*$ & +9 & +16$^*$ & +6 & +5 & +4 \\
+Close moved by futures & -- & -- & -- & -12 & -9 & -24$^*$ \\
+Kraken xStocks & +9 & -4 & +4 & -11 & -11 & -73$^*$ \\
+Bybit xStocks & +8 & -3 & +4 & -18 & -12 & -84$^*$ \\
+Half of Bybit's move & +2 & -5 & -4 & -14$^*$ & -16$^*$ & -52$^*$ \\
+Bybit's move, fitted weight & +5 & -4 & -3 & -13 & -15 & -83$^*$ \\
+Half of the books' median move & +2 & -5 & -4 & -13$^*$ & -16$^*$ & -51$^*$ \\
+Futures and Bybit, fitted weights & -- & -- & -- & -11 & -9 & -83$^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Weekend reference prices against Monday's open, on a sample common to every row within each hour. First rows: mean absolute error of Friday's close in bp and sample sizes. Other rows: difference from it in bp; $^*$ 95\% interval excludes zero.}
+\label{tab:oracle}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+Reference & Sat 12 & Sun 12 & Sun 17 & Sun 19 & Sun 22 & Mon 8 \\
+\midrule
+Friday close, error & 144 & 147 & 142 & 146 & 137 & 136 \\
+Token-weekends / weekends & 101 / 30 & 105 / 30 & 94 / 30 & 95 / 29 & 162 / 29 & 172 / 30 \\
+\multicolumn{7}{l}{\emph{Difference from Friday's close}} \\
+Close moved by futures & -- & -- & -- & -9 & -11 & -24$^*$ \\
+Kraken xStocks & +7 & -6 & -3 & +1 & +5 & -54$^*$ \\
+Bybit xStocks & +4 & -6 & -2 & -6 & -7 & -60$^*$ \\
+Half of Bybit's move & -3 & -8$^*$ & -9 & -11$^*$ & -14$^*$ & -44$^*$ \\
+Bybit's move, fitted weight & -1 & -7 & -8$^*$ & -10$^*$ & -12 & -60$^*$ \\
+Half of the books' median move & -3 & -8 & -9 & -9 & -13$^*$ & -44$^*$ \\
+Futures and Bybit, fitted weights & -- & -- & -- & -8 & -8 & -59$^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
