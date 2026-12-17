@@ -8,6 +8,8 @@ definitions are the paper's unless a check says otherwise.
   btc      the three crypto-linked stocks against the nine others: tracking of bitcoin inside the dark window
   split    dark-window variance ratios and the part of the return that reverses, three against nine
   roll     Roll spreads, three against nine
+  quiet    Kraken's Roll spread before and after the futures open on the same token-weekends, on weekends with little
+           news and with much news, by three measures of the Nasdaq futures' move
   still    no trade, trade at an unchanged price, or a price change, by venue; and after large bitcoin moves
   common   variance ratios with every venue on the same token-weekends
   depth    what the swaps that closed pool deviations earned against the issuer's quote, a lower bound
@@ -230,6 +232,40 @@ def roll():
     Z = pd.DataFrame(rows).dropna()
     for (k, g), x in Z.groupby(["venue", "g"]):
         put(f"roll_{k}_{g}", ci(by_wk(x, "r"), np.median) + [len(x)])
+
+
+def quiet():
+    """Does the spread fall at the futures open when little news arrives? Kraken's trades, dark window against overnight
+    session, token-weekends with at least 30 trades in both (the paper's minimum). News is the Nasdaq futures' move, split
+    at its median over weekends: from Friday's last price to Monday 04:00 (net), the volatility of hourly returns from
+    Sunday 18:00 (vol), and from Friday's last price to the first hour's close on Sunday (open)."""
+    j = json.loads((S.DATA / "stocks" / "NQ=F_1h.json").read_text())["chart"]["result"][0]
+    nq = np.log(pd.Series(j["indicators"]["quote"][0]["close"], index=pd.to_datetime(j["timestamp"], unit="s", utc=True)).dropna())
+    kr, rows = S.kraken(), []
+    for tk in D.TICKERS:
+        if tk not in kr:
+            continue
+        s = kr[tk]["price"]
+        for _, c in weekends(tk).iterrows():
+            r = dict(ticker=tk, weekend=c.close_day)
+            for seg in ("dark", "overnight"):
+                t0, t1 = D.segment_bounds(c, seg)
+                x = s[(s.index > t0) & (s.index <= t1)]
+                r[seg] = D.roll_spread(np.log(x.values)) if len(x) >= 30 else np.nan
+            fri = nq[nq.index <= D.ny(c.close_day, 16)]
+            sun = nq[(nq.index >= D.ny(c.open_day - pd.Timedelta("1D"), 18)) & (nq.index < D.ny(c.open_day, 4))]
+            if len(fri) and len(sun) >= 5:
+                r.update(net=abs(sun.iloc[-1] - fri.iloc[-1]), vol=np.sqrt((sun.diff() ** 2).sum()), open=abs(sun.iloc[0] - fri.iloc[-1]))
+            rows.append(r)
+    Z = pd.DataFrame(rows).dropna(subset=["dark", "overnight"])
+    Z["fall"] = Z.dark - Z.overnight
+
+    def out(k, x):
+        put(k, dict(dark=ci(by_wk(x, "dark"), np.median), overnight=ci(by_wk(x, "overnight"), np.median), fall=ci(by_wk(x, "fall"), np.median), n=len(x), weekends=x.weekend.nunique()))
+    out("quiet_all", Z)
+    for m in ("net", "vol", "open"):
+        u = Z.drop_duplicates("weekend")[m].median()
+        out(f"quiet_{m}_little", Z[Z[m] <= u]); out(f"quiet_{m}_much", Z[Z[m] > u])
 
 
 # ------------------------------------------------------------------------------------------------ depth
